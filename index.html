@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOFT iPad 保護殼適用查詢</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f6f5f2;
+    --line: #e6e4df;
+    --text: #1d1d1b;
+    --muted: #6f6c66;
+    --accent: #1d1d1b;
+    --ok: #1f7a4d;
+    --ok-bg: #eaf5ef;
+    --no: #a33a2c;
+    --no-bg: #fbeeec;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 28px 16px 60px; }
+  h1 { font-size: 24px; margin: 0 0 6px; letter-spacing: .02em; }
+  .sub { color: var(--muted); margin: 0 0 22px; font-size: 15px; }
+
+  .search { position: relative; }
+  .search svg { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); width: 20px; height: 20px; fill: var(--muted); pointer-events: none; }
+  #q {
+    width: 100%; font-size: 17px; padding: 15px 46px 15px 46px;
+    border: 1.5px solid var(--line); border-radius: var(--radius);
+    background: #fff; color: var(--text); -webkit-appearance: none; outline: none;
+    transition: border-color .15s;
+  }
+  #q:focus { border-color: var(--accent); }
+  #clear {
+    position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+    width: 26px; height: 26px; border-radius: 50%; border: 0; background: #d9d6cf; color: #fff;
+    font-size: 14px; cursor: pointer; display: none;
+  }
+  .hint { font-size: 13px; color: var(--muted); margin: 10px 2px 0; }
+  .hint button { all: unset; color: var(--text); text-decoration: underline; cursor: pointer; }
+  .howto {
+    display: none; margin-top: 12px; background: var(--surface); border-radius: var(--radius);
+    padding: 14px 16px; font-size: 14px;
+  }
+  .howto.open { display: block; }
+  .howto ol { margin: 6px 0 0; padding-left: 20px; }
+
+  .section-title { font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: .06em; margin: 28px 0 10px; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .tab {
+    border: 1.5px solid var(--line); background: #fff; color: var(--text);
+    padding: 7px 14px; border-radius: 999px; font-size: 14px; cursor: pointer;
+  }
+  .tab.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .models { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+  .model-btn {
+    text-align: left; border: 1.5px solid var(--line); background: #fff; border-radius: 12px;
+    padding: 10px 12px; cursor: pointer; font-size: 14px; color: var(--text);
+  }
+  .model-btn:hover { border-color: var(--accent); }
+  .model-btn small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+
+  #result { margin-top: 22px; }
+  .device {
+    background: var(--surface); border-radius: var(--radius); padding: 16px 18px; margin-bottom: 14px;
+  }
+  .device .k { font-size: 12px; color: var(--muted); letter-spacing: .05em; }
+  .device h2 { margin: 2px 0 6px; font-size: 20px; }
+  .device .meta { font-size: 13px; color: var(--muted); }
+  .device .nums { font-size: 13px; margin-top: 6px; word-break: break-word; }
+  mark { background: #ffe58a; color: inherit; padding: 0 2px; border-radius: 3px; }
+
+  .summary { font-weight: 600; margin: 4px 2px 12px; font-size: 16px; }
+  .card {
+    border: 1.5px solid var(--line); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 10px; background: #fff;
+  }
+  .card.ok { border-color: #bfe0cd; }
+  .card .row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .card h3 { margin: 0; font-size: 16px; }
+  .card .code { font-size: 12px; color: var(--muted); }
+  .badge { flex: none; font-size: 12px; font-weight: 600; padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+  .badge.ok { color: var(--ok); background: var(--ok-bg); }
+  .badge.no { color: var(--no); background: var(--no-bg); }
+  .fit { margin-top: 10px; font-size: 14px; }
+  .fit .label { color: var(--muted); font-size: 12px; }
+  .colors { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px; font-size: 13px;
+    border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px 3px 4px;
+  }
+  .chip i { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(0,0,0,.12); display: inline-block; }
+  .chip .sku { color: var(--muted); font-size: 11px; }
+  .buy { display: inline-block; margin-top: 12px; font-size: 14px; color: #fff; background: var(--accent); padding: 8px 16px; border-radius: 999px; text-decoration: none; }
+  .nolist { font-size: 14px; color: var(--muted); }
+
+  .empty { background: var(--no-bg); color: var(--no); border-radius: var(--radius); padding: 16px 18px; font-size: 15px; }
+  .empty p { margin: 4px 0 0; color: var(--text); font-size: 14px; }
+  .pick { display: flex; flex-direction: column; gap: 8px; }
+  .footer { margin-top: 36px; font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>我的 iPad 該買哪一款殼？</h1>
+  <p class="sub">輸入 iPad 背面或「設定」裡的型號（A 開頭四位數字），或直接打機型名稱，馬上告訴你能用哪些 MOFT 保護殼。</p>
+
+  <div class="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+    <input id="q" type="text" enterkeyhint="search" autocomplete="off" placeholder="例如 A2836、Air 11、mini 7" aria-label="輸入 iPad 型號或機型名稱">
+    <button id="clear" aria-label="清除">✕</button>
+  </div>
+  <p class="hint">不知道型號？<button id="howBtn" type="button">看怎麼查</button>，或直接在下方點選你的機型。</p>
+  <div class="howto" id="howto">
+    <strong>兩種方式找到型號（A 開頭四位數字）</strong>
+    <ol>
+      <li>iPad「設定」→「一般」→「關於本機」→ 輕點一下「型號名稱／型號號碼」，會切換成 A 開頭的號碼。</li>
+      <li>翻到 iPad 背面，最下方的小字就有「Model AXXXX」。</li>
+    </ol>
+  </div>
+
+  <div id="result" aria-live="polite"></div>
+
+  <div id="browse">
+    <div class="section-title">或直接選擇機型</div>
+    <div class="tabs" id="tabs"></div>
+    <div class="models" id="models"></div>
+  </div>
+
+  <p class="footer">資料依據：MOFT 原廠相容表（MS026C / MS028 / MS028C / MD014）。若查不到你的型號，歡迎聯繫客服協助確認。</p>
+</div>
+
+<script>
+/* ================================================================
+   資料區：之後新增機型／商品，只要改這一段
+   ================================================================ */
+
+// iPad 機型。nums = Apple 型號（A 開頭），含各地區版本
+const IPADS = [
+  // iPad Pro
+  { id: 'pro13-m5', fam: 'pro', name: 'iPad Pro 13 吋（M5）', year: 2025, chip: 'M5', nums: ['A3360', 'A3361'] },
+  { id: 'pro11-m5', fam: 'pro', name: 'iPad Pro 11 吋（M5）', year: 2025, chip: 'M5', nums: ['A3357', 'A3358'] },
+  { id: 'pro13-m4', fam: 'pro', name: 'iPad Pro 13 吋（M4）', year: 2024, chip: 'M4', nums: ['A2925', 'A2926', 'A3007'] },
+  { id: 'pro11-m4', fam: 'pro', name: 'iPad Pro 11 吋（M4）', year: 2024, chip: 'M4', nums: ['A2836', 'A2837', 'A3006'] },
+  { id: 'pro129-6', fam: 'pro', name: 'iPad Pro 12.9 吋（第 6 代）', year: 2022, chip: 'M2', nums: ['A2436', 'A2437', 'A2764', 'A2766'] },
+  { id: 'pro129-5', fam: 'pro', name: 'iPad Pro 12.9 吋（第 5 代）', year: 2021, chip: 'M1', nums: ['A2378', 'A2379', 'A2461', 'A2462'] },
+  { id: 'pro129-4', fam: 'pro', name: 'iPad Pro 12.9 吋（第 4 代）', year: 2020, chip: 'A12Z', nums: ['A2229', 'A2069', 'A2232', 'A2233'] },
+  { id: 'pro129-3', fam: 'pro', name: 'iPad Pro 12.9 吋（第 3 代）', year: 2018, chip: 'A12X', nums: ['A1876', 'A2014', 'A1895', 'A1983'] },
+  { id: 'pro11-4', fam: 'pro', name: 'iPad Pro 11 吋（第 4 代）', year: 2022, chip: 'M2', nums: ['A2759', 'A2761', 'A2435', 'A2762'] },
+  { id: 'pro11-3', fam: 'pro', name: 'iPad Pro 11 吋（第 3 代）', year: 2021, chip: 'M1', nums: ['A2377', 'A2459', 'A2301', 'A2460'] },
+  { id: 'pro11-2', fam: 'pro', name: 'iPad Pro 11 吋（第 2 代）', year: 2020, chip: 'A12Z', nums: ['A2228', 'A2068', 'A2230', 'A2231'] },
+  { id: 'pro11-1', fam: 'pro', name: 'iPad Pro 11 吋（第 1 代）', year: 2018, chip: 'A12X', nums: ['A1980', 'A2013', 'A1934', 'A1979'] },
+  // iPad Air
+  { id: 'air13-m4', fam: 'air', name: 'iPad Air 13 吋（M4）', year: 2026, chip: 'M4', nums: [] },
+  { id: 'air11-m4', fam: 'air', name: 'iPad Air 11 吋（M4）', year: 2026, chip: 'M4', nums: [] },
+  { id: 'air13-m3', fam: 'air', name: 'iPad Air 13 吋（M3）', year: 2025, chip: 'M3', nums: ['A3268', 'A3269'] },
+  { id: 'air11-m3', fam: 'air', name: 'iPad Air 11 吋（M3）', year: 2025, chip: 'M3', nums: ['A3266', 'A3267'] },
+  { id: 'air13-m2', fam: 'air', name: 'iPad Air 13 吋（M2）', year: 2024, chip: 'M2', nums: ['A2898', 'A2899'] },
+  { id: 'air11-m2', fam: 'air', name: 'iPad Air 11 吋（M2）', year: 2024, chip: 'M2', nums: ['A2902', 'A2903'] },
+  { id: 'air5', fam: 'air', name: 'iPad Air 10.9 吋（第 5 代）', year: 2022, chip: 'M1', nums: ['A2588', 'A2589', 'A2591'] },
+  { id: 'air4', fam: 'air', name: 'iPad Air 10.9 吋（第 4 代）', year: 2020, chip: 'A14', nums: ['A2316', 'A2324', 'A2325', 'A2072'] },
+  // iPad mini
+  { id: 'mini7', fam: 'mini', name: 'iPad mini（第 7 代，A17 Pro）', year: 2024, chip: 'A17 Pro', nums: ['A2993', 'A2995', 'A2996'] },
+  { id: 'mini6', fam: 'mini', name: 'iPad mini（第 6 代）', year: 2021, chip: 'A15', nums: ['A2567', 'A2568', 'A2569'] },
+  // iPad
+  { id: 'ipad11', fam: 'ipad', name: 'iPad（第 11 代，A16）', year: 2025, chip: 'A16', nums: ['A3354', 'A3355', 'A3356'] },
+  { id: 'ipad10', fam: 'ipad', name: 'iPad（第 10 代）', year: 2022, chip: 'A14', nums: ['A2696', 'A2757', 'A2777', 'A3162'] },
+  // 舊機型（目前沒有對應的 MOFT 保護殼）
+  { id: 'old-pro129', fam: 'old', name: 'iPad Pro 12.9 吋（第 1–2 代）', year: '2015–2017', nums: ['A1584', 'A1652', 'A1670', 'A1671'] },
+  { id: 'old-pro105', fam: 'old', name: 'iPad Pro 10.5 / 9.7 吋', year: '2016–2017', nums: ['A1701', 'A1709', 'A1852', 'A1673', 'A1674', 'A1675'] },
+  { id: 'old-air', fam: 'old', name: 'iPad Air（第 1–3 代）', year: '2013–2019', nums: ['A1474', 'A1475', 'A1476', 'A1566', 'A1567', 'A2152', 'A2123', 'A2153', 'A2154'] },
+  { id: 'old-mini', fam: 'old', name: 'iPad mini（第 1–5 代）', year: '2012–2019', nums: ['A1432', 'A1454', 'A1455', 'A1489', 'A1490', 'A1491', 'A1599', 'A1600', 'A1538', 'A1550', 'A2133', 'A2124', 'A2125', 'A2126'] },
+  { id: 'old-ipad', fam: 'old', name: 'iPad（第 1–9 代）', year: '2010–2021', nums: ['A1219', 'A1337', 'A1395', 'A1396', 'A1397', 'A1416', 'A1430', 'A1403', 'A1458', 'A1459', 'A1460', 'A1822', 'A1823', 'A1893', 'A1954', 'A2197', 'A2198', 'A2200', 'A2270', 'A2428', 'A2429', 'A2430', 'A2602', 'A2603', 'A2604', 'A2605'] },
+];
+
+const COLORS = {
+  'Jet Black': '#1c1c1c', 'Cement': '#9a9893', 'Soothing Mist': '#b7c7cf', 'Panna Cotta': '#efe6d3',
+  'Navy Blue': '#23324f', 'Beach White': '#f3f1ec', 'Misty Cove': '#8f9a9c', 'Sienna Brown': '#8a5a3c',
+  'Peppermint': '#bfe0cf'
+};
+
+// 商品系列。fits = 適用的 iPad 機型 id；colors = [顏色, SKU]
+const PRODUCTS = [
+  {
+    code: 'MS028', name: 'Dynamic Folio 靈動支架', url: 'https://www.moft.tw/products/dynamic-folio',
+    models: [
+      { label: 'iPad Pro 11 吋（M4 / M5）', fits: ['pro11-m4', 'pro11-m5'],
+        colors: [['Cement', 'MS028-1-11Pro-CMGY'], ['Soothing Mist', 'MS028-1-11Pro-SMBU'], ['Jet Black', 'MS028-1-11Pro-JTBK'], ['Panna Cotta', 'MS028-1-11Pro-PNCT'], ['Navy Blue', 'MS028-1-11Pro-NVBU'], ['Beach White', 'MS028-1-11Pro-BHWT']] },
+      { label: 'iPad Pro 13 吋（M4 / M5）', fits: ['pro13-m4', 'pro13-m5'],
+        colors: [['Cement', 'MS028-1-13Pro-CMGY'], ['Soothing Mist', 'MS028-1-13Pro-SMBU'], ['Jet Black', 'MS028-1-13Pro-JTBK'], ['Panna Cotta', 'MS028-1-13Pro-PNCT'], ['Navy Blue', 'MS028-1-13pro-NVBU'], ['Beach White', 'MS028-1-13pro-BHWT']] },
+      { label: 'iPad Pro 11 吋（第 2–4 代）／ iPad Air 10.9・11 吋', fits: ['pro11-2', 'pro11-3', 'pro11-4', 'air4', 'air5', 'air11-m2', 'air11-m3', 'air11-m4'],
+        colors: [['Cement', 'MS028-1-11P23-CMGY'], ['Soothing Mist', 'MS028-1-11P23-SMBU'], ['Jet Black', 'MS028-1-11P23-JTBK'], ['Panna Cotta', 'MS028-1-11P23-PNCT'], ['Navy Blue', 'MS028-1-11P23-NVBU'], ['Beach White', 'MS028-1-11P23-BHWT']] },
+      { label: 'iPad Pro 12.9 吋（第 4–6 代）／ iPad Air 13 吋', fits: ['pro129-4', 'pro129-5', 'pro129-6', 'air13-m2', 'air13-m3', 'air13-m4'],
+        colors: [['Cement', 'MS028-1-12.9P23-CMGY'], ['Soothing Mist', 'MS028-1-12.9P23-SMBU'], ['Jet Black', 'MS028-1-12.9P23-JTBK'], ['Panna Cotta', 'MS028-1-12.9P23-PNCT'], ['Navy Blue', 'MS028-1-12.9P23-NVBU'], ['Beach White', 'MS028-1-12.9P23-BHWT']] },
+      { label: 'iPad mini（第 6–7 代）', fits: ['mini6', 'mini7'],
+        colors: [['Cement', 'MS028-1-mini-CMGY'], ['Jet Black', 'MS028-1-mini-JTBK'], ['Panna Cotta', 'MS028-1-mini-PNCT'], ['Navy Blue', 'MS028-1-mini-NVBU'], ['Beach White', 'MS028-1-mini-BHWT']] },
+      { label: 'iPad（第 10–11 代）', fits: ['ipad10', 'ipad11'],
+        colors: [['Cement', 'MS028-1-iPad11-CMGY'], ['Jet Black', 'MS028-1-iPad11-JTBK']] },
+    ]
+  },
+  {
+    code: 'MS028C', name: 'Dynamic Folio Case', url: '',
+    models: [
+      { label: 'iPad Pro 11 吋（M4 / M5）', fits: ['pro11-m4', 'pro11-m5'], colors: [['Misty Cove', 'MS028C-1-11Pro-MCGY'], ['Jet Black', 'MS028C-1-11Pro-JTBK']] },
+      { label: 'iPad Pro 13 吋（M4 / M5）', fits: ['pro13-m4', 'pro13-m5'], colors: [['Misty Cove', 'MS028C-1-13Pro-MCGY'], ['Jet Black', 'MS028C-1-13Pro-JTBK']] },
+      { label: 'iPad Pro 11 吋（第 1–4 代）', fits: ['pro11-1', 'pro11-2', 'pro11-3', 'pro11-4'], colors: [['Misty Cove', 'MS028C-1-11P23-MCGY'], ['Jet Black', 'MS028C-1-11P23-JTBK']] },
+      { label: 'iPad Air 10.9・11 吋（第 4–5 代 / M2 / M3 / M4）', fits: ['air4', 'air5', 'air11-m2', 'air11-m3', 'air11-m4'], colors: [['Misty Cove', 'MS028C-1-11Air-MCGY'], ['Jet Black', 'MS028C-1-11Air-JTBK']] },
+      { label: 'iPad Pro 12.9 吋（第 3–6 代）', fits: ['pro129-3', 'pro129-4', 'pro129-5', 'pro129-6'], colors: [['Misty Cove', 'MS028C-1-12.9P23-MCGY'], ['Jet Black', 'MS028C-1-12.9P23-JTBK']] },
+      { label: 'iPad Air 13 吋（M2 / M3 / M4）', fits: ['air13-m2', 'air13-m3', 'air13-m4'], colors: [['Misty Cove', 'MS028C-1-13Air-MCGY'], ['Jet Black', 'MS028C-1-13Air-JTBK']] },
+      { label: 'iPad mini（第 6–7 代）', fits: ['mini6', 'mini7'], colors: [['Misty Cove', 'MS028C-1-mini-MCGY'], ['Jet Black', 'MS028C-1-mini-JTBK']] },
+    ]
+  },
+  {
+    code: 'MS026C', name: 'Float Folio Case', url: '',
+    models: [
+      { label: 'iPad Pro 11 吋（M4 / M5）', fits: ['pro11-m4', 'pro11-m5'],
+        colors: [['Jet Black', 'MS026C-1-11Pro-BK'], ['Sienna Brown', 'MS026C-1-11Pro-BN'], ['Misty Cove', 'MS026C-1-11Pro-WDGY'], ['Peppermint', 'MS026C-1-11Pro-PPMT']] },
+      { label: 'iPad Pro 13 吋（M4 / M5）', fits: ['pro13-m4', 'pro13-m5'],
+        colors: [['Jet Black', 'MS026C-1-13Pro-BK'], ['Sienna Brown', 'MS026C-1-13Pro-BN'], ['Misty Cove', 'MS026C-1-13Pro-WDGY'], ['Peppermint', 'MS026C-1-13Pro-PPMT']] },
+      { label: 'iPad Air 10.9・11 吋（第 4–5 代 / M2 / M3 / M4）', fits: ['air4', 'air5', 'air11-m2', 'air11-m3', 'air11-m4'],
+        colors: [['Jet Black', 'MS026C-1-11Air-BK'], ['Sienna Brown', 'MS026C-1-11Air-BN'], ['Misty Cove', 'MS026C-1-11Air-WDGY'], ['Peppermint', 'MS026C-1-11Air-PPMT']] },
+      { label: 'iPad Air 13 吋（M2 / M3 / M4）', fits: ['air13-m2', 'air13-m3', 'air13-m4'],
+        colors: [['Jet Black', 'MS026C-1-13Air-BK'], ['Sienna Brown', 'MS026C-1-13Air-BN'], ['Misty Cove', 'MS026C-1-13Air-WDGY'], ['Peppermint', 'MS026C-1-13Air-PPMT']] },
+      { label: 'iPad Pro 11 吋（第 1–4 代）', fits: ['pro11-1', 'pro11-2', 'pro11-3', 'pro11-4'],
+        colors: [['Jet Black', 'MS026C-1-11P23-JTBK'], ['Misty Cove', 'MS026C-1-11P23-MCGY'], ['Sienna Brown', 'MS026C-1-11P23-SNBN']] },
+      { label: 'iPad Pro 12.9 吋（第 3–6 代）', fits: ['pro129-3', 'pro129-4', 'pro129-5', 'pro129-6'],
+        colors: [['Jet Black', 'MS026C-1-12.9P23-JTBK'], ['Misty Cove', 'MS026C-1-12.9P23-MCGY'], ['Sienna Brown', 'MS026C-1-12.9P23-SNBN']] },
+    ]
+  },
+  {
+    code: 'MD014', name: 'Connected Case', url: '',
+    models: [
+      { label: 'iPad Pro 11 吋（M4 / M5）', fits: ['pro11-m4', 'pro11-m5'], colors: [['Jet Black', 'MD014-1-11iPadP24-BK']] },
+      { label: 'iPad Pro 13 吋（M4 / M5）', fits: ['pro13-m4', 'pro13-m5'], colors: [['Jet Black', 'MD014-1-13iPadP24-BK']] },
+      { label: 'iPad Pro 11 吋（第 1–4 代）／ iPad Air 10.9・11 吋', fits: ['pro11-1', 'pro11-2', 'pro11-3', 'pro11-4', 'air4', 'air5', 'air11-m2', 'air11-m3', 'air11-m4'], colors: [['Jet Black', 'MD014-1-11iPadA24-BK']] },
+      { label: 'iPad Pro 12.9 吋（第 3–6 代）／ iPad Air 13 吋', fits: ['pro129-3', 'pro129-4', 'pro129-5', 'pro129-6', 'air13-m2', 'air13-m3', 'air13-m4'], colors: [['Jet Black', 'MD014-1-13iPadA24-BK']] },
+    ]
+  },
+];
+
+/* ================================================================
+   以下為程式邏輯
+   ================================================================ */
+const FAMS = [['pro', 'iPad Pro'], ['air', 'iPad Air'], ['mini', 'iPad mini'], ['ipad', 'iPad'], ['old', '較舊機型']];
+const byNum = new Map();
+IPADS.forEach(d => d.nums.forEach(n => byNum.set(n, d)));
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function searchText(d) {
+  const famWord = { pro: 'pro', air: 'air', mini: 'mini', ipad: '', old: '' }[d.fam];
+  return [d.name, d.chip || '', d.year, famWord, d.nums.join(' ')].join(' ')
+    .toLowerCase().replace(/[（）()，,]/g, ' ').replace(/第\s*(\d+)\s*代/g, '$1代 gen$1 $1').replace(/吋/g, ' ');
+}
+
+function findByName(q) {
+  const tokens = q.toLowerCase().replace(/ipad/g, ' ').replace(/[吋"”″'寸]|inch|in\b/g, ' ')
+    .replace(/第\s*(\d+)\s*代/g, '$1').replace(/(\d+)\s*(代|gen)/g, '$1').split(/\s+/).filter(Boolean);
+  if (!tokens.length) return IPADS.filter(d => d.fam === 'ipad');
+  const match = exact => IPADS.filter(d => {
+    const words = searchText(d).split(/\s+/);
+    return tokens.every(t => words.some(w => w === t || (!exact && t.length > 1 && w.startsWith(t))));
+  });
+  const exactHits = match(true);
+  return exactHits.length ? exactHits : match(false);
+}
+
+function renderDevice(d, hit) {
+  const nums = d.nums.length
+    ? d.nums.map(n => n === hit ? `<mark>${n}</mark>` : n).join('、')
+    : '（原廠相容表未列出型號號碼）';
+  const products = PRODUCTS.map(p => {
+    const m = p.models.find(x => x.fits.includes(d.id));
+    return { p, m };
+  });
+  const okCount = products.filter(x => x.m).length;
+  let html = `<div class="device">
+      <div class="k">你的 iPad</div>
+      <h2>${esc(d.name)}</h2>
+      <div class="meta">${esc(d.year)}${d.chip ? '・' + esc(d.chip) + ' 晶片' : ''}</div>
+      <div class="nums">型號：${nums}</div>
+    </div>`;
+  html += okCount
+    ? `<div class="summary">✅ 有 ${okCount} 個系列適用你的 iPad</div>`
+    : `<div class="summary">目前沒有適用這台 iPad 的 MOFT 保護殼</div>`;
+  products.sort((a, b) => (b.m ? 1 : 0) - (a.m ? 1 : 0));
+  html += products.map(({ p, m }) => {
+    if (!m) return `<div class="card"><div class="row"><div><h3>${esc(p.name)}</h3><div class="code">${p.code}</div></div><span class="badge no">不適用</span></div></div>`;
+    const chips = m.colors.map(([c, sku]) =>
+      `<span class="chip"><i style="background:${COLORS[c] || '#ccc'}"></i>${esc(c)} <span class="sku">${esc(sku)}</span></span>`).join('');
+    return `<div class="card ok">
+        <div class="row"><div><h3>${esc(p.name)}</h3><div class="code">${p.code}</div></div><span class="badge ok">適用</span></div>
+        <div class="fit"><div class="label">請選這個尺寸</div>${esc(m.label)}</div>
+        <div class="fit"><div class="label">可選顏色</div><div class="colors">${chips}</div></div>
+        ${p.url ? `<a class="buy" href="${p.url}" target="_blank" rel="noopener">前往選購</a>` : ''}
+      </div>`;
+  }).join('');
+  $('result').innerHTML = html;
+}
+
+function renderPick(list, q) {
+  $('result').innerHTML = `<div class="summary">找到 ${list.length} 個符合「${esc(q)}」的機型，請點選你的那一台：</div>
+    <div class="pick">${list.map(d => `<button class="model-btn" data-id="${d.id}">${esc(d.name)}<small>${esc(d.year)}${d.nums.length ? '・' + d.nums.join(', ') : ''}</small></button>`).join('')}</div>`;
+}
+
+function renderEmpty(q, isNum) {
+  $('result').innerHTML = `<div class="empty">找不到「${esc(q)}」
+    <p>${isNum
+      ? '請再確認一次型號是否正確（A 開頭加四位數字，例如 A2836）。若確認無誤仍查不到，可能是較新的機型，歡迎聯繫客服協助確認。'
+      : '試試輸入 A 開頭的型號，或用「Pro 11」、「Air 13」、「mini」這類關鍵字，也可以直接在下方點選機型。'}</p></div>`;
+}
+
+function run(raw) {
+  const q = raw.trim();
+  $('clear').style.display = q ? 'block' : 'none';
+  if (!q) { $('result').innerHTML = ''; return; }
+  const compact = q.toUpperCase().replace(/\s+/g, '');
+  const m = compact.match(/^(?:MODEL)?A?(\d{4})$/);
+  if (m) {
+    const num = 'A' + m[1];
+    const d = byNum.get(num);
+    return d ? renderDevice(d, num) : renderEmpty(q, true);
+  }
+  const list = findByName(q);
+  if (list.length === 1) return renderDevice(list[0]);
+  if (list.length > 1) return renderPick(list, q);
+  renderEmpty(q, false);
+}
+
+function selectDevice(id) {
+  const d = IPADS.find(x => x.id === id);
+  $('q').value = '';
+  $('clear').style.display = 'none';
+  renderDevice(d);
+  $('result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// 機型瀏覽
+let fam = 'pro';
+function renderBrowse() {
+  $('tabs').innerHTML = FAMS.map(([k, n]) => `<button class="tab${k === fam ? ' on' : ''}" data-fam="${k}">${n}</button>`).join('');
+  $('models').innerHTML = IPADS.filter(d => d.fam === fam).map(d =>
+    `<button class="model-btn" data-id="${d.id}">${esc(d.name)}<small>${esc(d.year)}${d.chip ? '・' + esc(d.chip) : ''}</small></button>`).join('');
+}
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-fam],[data-id]');
+  if (!t) return;
+  if (t.dataset.fam) { fam = t.dataset.fam; renderBrowse(); }
+  else selectDevice(t.dataset.id);
+});
+$('q').addEventListener('input', e => run(e.target.value));
+$('clear').addEventListener('click', () => { $('q').value = ''; run(''); $('q').focus(); });
+$('howBtn').addEventListener('click', () => $('howto').classList.toggle('open'));
+
+renderBrowse();
+const initial = new URLSearchParams(location.search).get('q');
+if (initial) { $('q').value = initial; run(initial); }
+</script>
+</body>
+</html>
